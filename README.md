@@ -12,7 +12,9 @@
 <a href="#03--how-it-thinks">HOW IT THINKS</a> &nbsp;&middot;&nbsp;
 <a href="#04--results">RESULTS</a> &nbsp;&middot;&nbsp;
 <a href="#05--run-it">RUN IT</a> &nbsp;&middot;&nbsp;
-<a href="#06--inside">INSIDE</a>
+<a href="#06--inside">INSIDE</a> &nbsp;&middot;&nbsp;
+<a href="#07--features">FEATURES</a> &nbsp;&middot;&nbsp;
+<a href="#08--team">TEAM</a>
 </sub>
 
 <br><br>
@@ -89,7 +91,7 @@ The blocks are not truly random. They come from a simple number generator. The A
 <summary>For AI / ML readers</summary>
 <br>
 
-A Bayes filter with a 0/1 likelihood over the 65,535 possible states of a 16-bit linear feedback shift register. All candidates are updated in parallel with NumPy. Predictions for hidden rows come from sampling up to 384 surviving states, which gives a probability of a block in every lane. Brier skill score 0.76 against the base rate. *AIMA ch. 12–14.*
+A Bayes filter with a 0/1 likelihood over the 65,535 possible states of a 16-bit linear feedback shift register. All candidates are updated in parallel with NumPy. Predictions for hidden rows come from sampling up to 384 surviving states, which gives a probability of a block in every lane. Brier skill score 0.74 against the base rate. *AIMA ch. 12–14.*
 
 </details>
 
@@ -165,7 +167,7 @@ flowchart TD
 
 <img src="docs/media/results.png" alt="Results" width="100%">
 
-<sub>From the project's experiments. The AI was also tested with modules switched off: without the "guess the dark" step it scores 24 % less, and with a simpler route search (BFS instead of A*) it scores about half as much.</sub>
+<sub>From the project's experiments. The AI was also tested with modules switched off: without the "guess the dark" step its winning margin shrinks by about 30%, and with a simpler route search (BFS instead of A*) it keeps less than a third of it.</sub>
 
 <details>
 <summary><b>HONEST LIMITS</b></summary>
@@ -174,7 +176,7 @@ flowchart TD
 - Against simulated players the AI wins almost every match, so the score margin tells more than the win rate.
 - The human results come from a small number of games by one player.
 - The AI knows how the block generator is built; a person does not. The fairness rules limit its speed, not that knowledge.
-- The released experiments use a reduced budget, so the confidence intervals are wide.
+- With the full budget each variant still plays only 60 to 120 matches, so the confidence intervals stay fairly wide.
 
 </details>
 
@@ -207,7 +209,7 @@ python -m twintrack.play
 | `streamlit run twintrack/lab/app.py` | dashboard: training data, play styles, experiments, match replays |
 | `python -m twintrack.train.pipeline all --quick` | retrain everything and rerun the experiments (a few minutes) |
 | `python -m twintrack.train.pipeline all` | the same with the full budget |
-| `python -m pytest -q` | 45 tests |
+| `python -m pytest -q` | 41 tests |
 | `python report/make_figures.py` | redraw the report figures |
 
 Trained models and results are included, so the game and the dashboard work straight away.
@@ -218,7 +220,7 @@ Trained models and results are included, so the game and the dashboard work stra
 
 ## 06 / INSIDE
 
-Everything is written from scratch in Python and NumPy. No machine learning libraries.
+The AI algorithms (search, constraint satisfaction, game trees, the belief filter, the genetic algorithm, logic and Q-learning) are written from scratch. Standard ML models (decision tree, random forest, logistic regression, k-means, PCA) use scikit-learn, as in the course labs.
 
 <details>
 <summary><b>COURSE CONCEPTS &rarr; CODE</b></summary>
@@ -233,8 +235,8 @@ Everything is written from scratch in Python and NumPy. No machine learning libr
 | Minimax, alpha-beta, expectiminimax | AIMA ch. 6 | `agent/adversarial.py` |
 | Propositional logic, forward chaining | AIMA ch. 7 | `logic/` |
 | Bayes filter, Bayesian network | AIMA ch. 12–14 | `agent/belief.py`, `learn/bayesnet.py` |
-| Regression, decision trees, random forest | ISLP ch. 3–5, 8 | `learn/` |
-| k-means, PCA | ISLP ch. 12 | `learn/unsupervised.py` |
+| Logistic regression, decision trees, random forest | ISLP ch. 4, 5, 8 | `train/fit_humans.py`, `train/pipeline.py` (scikit-learn) |
+| k-means, PCA | ISLP ch. 12 | `train/fit_humans.py` (scikit-learn) |
 | Q-learning | AIMA ch. 22 | `learn/qlearning.py` |
 
 </details>
@@ -247,7 +249,7 @@ Everything is written from scratch in Python and NumPy. No machine learning libr
 twintrack/
   engine/    game rules, block generator, what a player can see
   agent/     belief filter, trap check, route search, co-driver, fairness governor
-  learn/     regression, trees, k-means, PCA, Bayes net, Q-learning
+  learn/     Bayesian network, Q-learning, Wilson interval
   logic/     propositional logic and the referee
   train/     simulated players, genetic algorithm, local search, experiments
   data/      match logging
@@ -279,13 +281,45 @@ There is no external dataset. The game records every match it plays, and those r
 
 <br>
 
+## 07 / FEATURES
+
+| # | Feature | Course topic |
+| --- | --- | --- |
+| 1 | Two-team racing game with the original (Classic) and AI (Arena) rules | Agents and environments |
+| 2 | Arena rules: dark rows, hidden noise, steering cooldown, coins and attacks | Problem formulation |
+| 3 | Fairness governor: human reaction time and key-press rate | Agent design |
+| 4 | Route planner: A* with BFS, DFS, IDS, UCS and greedy baselines | Search (AIMA ch. 3) |
+| 5 | Trap detection as a constraint satisfaction problem | CSP (AIMA ch. 5) |
+| 6 | Belief filter that infers the rows hidden in the dark | Probabilistic reasoning (AIMA ch. 12–14) |
+| 7 | Co-driver: expectiminimax, with minimax and alpha-beta as a benchmark | Adversarial search (AIMA ch. 6) |
+| 8 | Rule base and referee by forward chaining; truth-table proof of the winner logic | Logic (AIMA ch. 7) |
+| 9 | Win-probability model | Logistic regression (ISLP ch. 4) |
+| 10 | Models of human play: decision tree, random forest, k-means play styles, PCA, Bayesian network | ISLP ch. 8, 12; AIMA ch. 13 |
+| 11 | Weight tuning: genetic algorithm, hill climbing, simulated annealing | Local search (AIMA ch. 4) |
+| 12 | Learning co-driver | Q-learning (AIMA ch. 22) |
+| 13 | AI X-ray: live view of the plan, the belief and the chance of winning | Explainability |
+| 14 | Match logging and a results dashboard with nine views | Data and evaluation |
+| 15 | Experiments: search benchmark, ablation, alpha-beta node counts, calibration, human games | Evaluation |
+
+<br>
+
+## 08 / TEAM
+
+| Member | Role | Name | Reg # | GitHub |
+| --- | --- | --- | --- | --- |
+| M1 | Environment and interface: game engine, logic and referee, match data, game client, dashboard | Fahad Rahman | 2025206 | [FahadRahman5](https://github.com/FahadRahman5) |
+| M2 | Driver: route search, constraint satisfaction, belief filter, fairness governor | Ismail Bassam | 2025320 | [IsmailBassam](https://github.com/IsmailBassam) |
+| M3 | Co-driver and learning: game-tree search, learned models, tuning, experiments | Taha Ahmed | 2025837 | [tahacodes-py](https://github.com/tahacodes-py) |
+
+<br>
+
 ---
 
 <div align="center">
 <sub>
 AI-211 ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING &nbsp;/&nbsp; FALL 2026 &nbsp;/&nbsp; GIK INSTITUTE
 <br><br>
-<a href="report/report.pdf">REPORT</a> &nbsp;&middot;&nbsp; <a href="report/proposal.pdf">PROPOSAL</a> &nbsp;&middot;&nbsp; TEAM AND TASK SPLIT IN THE REPORT
+<a href="report/report.pdf">REPORT</a> &nbsp;&middot;&nbsp; <a href="report/proposal.pdf">PROPOSAL</a> 
 <br><br>
 Generative AI (Claude, by Anthropic) assisted with parts of the code, the review and the report. Full disclosure in the report.
 </sub>
