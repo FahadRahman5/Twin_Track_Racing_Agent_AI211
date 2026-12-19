@@ -47,13 +47,13 @@ So when it wins, it wins by thinking, not by reflexes.
 
 <br><br>
 
-<img src="docs/media/race.png" alt="Race" width="49%">&nbsp;<img src="docs/media/xray.png" alt="AI X-ray" width="49%">
+<img src="docs/media/race-xray.png" alt="Race and AI X-ray" width="100%">
 
 <sub>RACE &nbsp;/&nbsp; AI X-RAY: WHAT IT BELIEVES, HOW SURE IT IS, ITS CHANCE OF WINNING</sub>
 
 <br><br>
 
-<img src="docs/media/ready.png" alt="Ready" width="49%">&nbsp;<img src="docs/media/result.png" alt="Result" width="49%">
+<img src="docs/media/ready-result.png" alt="Ready and result screens" width="100%">
 
 <sub>READY &nbsp;/&nbsp; RESULT</sub>
 
