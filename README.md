@@ -146,7 +146,7 @@ Nine numbers decide how careful or greedy it is. A genetic algorithm breeds bett
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#0a0a0a", "primaryTextColor": "#f5f5f5", "primaryBorderColor": "#545454", "lineColor": "#999999", "clusterBkg": "#171717", "clusterBorder": "#303030", "fontFamily": "monospace"}}}%%
 flowchart TD
-    S["SCREEN<br/>what a human sees"] --> G["FAIRNESS GOVERNOR<br/>200-333 ms delay, ~8 key presses/s"]
+    S["SCREEN<br/>what a human sees"] --> G["FAIRNESS GOVERNOR<br/>human reaction delay, ~8 key presses/s"]
     G --> D1
     G --> C1
     subgraph DRIVER ["DRIVER / steering"]

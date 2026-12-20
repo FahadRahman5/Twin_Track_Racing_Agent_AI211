@@ -1,4 +1,4 @@
-"""Fairness governor: delays what the AI sees (200-333 ms) and limits key presses (~8/s)."""
+"""Fairness governor: delays what the AI sees (200-333 ms, or the measured human range) and limits key presses (~8/s)."""
 import random
 from collections import deque
 

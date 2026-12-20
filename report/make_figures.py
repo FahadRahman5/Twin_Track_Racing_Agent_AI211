@@ -51,7 +51,7 @@ def fig_architecture():
     ax.axis("off")
     box(ax, 0.1, 0.94, 0.8, 0.058, "Screen: what a human sees (Observation)", fc=LIGHT, bold=True)
     arrow(ax, 0.5, 0.94, 0.5, 0.92)
-    box(ax, 0.1, 0.835, 0.8, 0.085, "Fairness governor: 200-333 ms delay,\n~8 key presses/s, key-press memory", fc=LIGHT)
+    box(ax, 0.1, 0.835, 0.8, 0.085, "Fairness governor: human reaction delay,\n~8 key presses/s, key-press memory", fc=LIGHT)
     arrow(ax, 0.25, 0.835, 0.25, 0.81)
     arrow(ax, 0.75, 0.835, 0.75, 0.81)
     ax.text(0.25, 0.77, "DRIVER (steering)", ha="center", va="bottom", fontsize=6.6, fontweight="bold")
