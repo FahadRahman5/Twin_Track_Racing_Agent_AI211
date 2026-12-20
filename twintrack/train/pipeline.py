@@ -45,7 +45,7 @@ USAGE = """  python -m twintrack.train.pipeline bootstrap      synthetic human c
   python -m twintrack.train.pipeline refine         hill climbing + simulated annealing
   python -m twintrack.train.pipeline release v1     freeze the current agent as a version
   python -m twintrack.train.pipeline experiments    all report experiments -> data/processed
-  python -m twintrack.train.pipeline all --quick    everything, small budgets (about 10-20 min)
+  python -m twintrack.train.pipeline all --quick    everything, small budgets (a few minutes)
 
 Add --quick to any step for a small budget. Set TT_WORKERS to limit CPU use.
 """

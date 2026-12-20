@@ -1,10 +1,10 @@
 # How Twin Track relates to the AI211L lab notebooks
 
-This page compares the lab notebooks (Python notebooks 1–6, the practice exercises, and Labs 1, 3 and 6–8) with the project code. For each lab it gives where the same idea is used, how closely the code follows the lab, and where it differs and why. The README's "Where each course module lives" table covers the lecture modules. This page covers the lab code.
+This page compares the lab notebooks (Python notebooks 1–6, the practice exercises, and Labs 1, 3 and 6–8) with the project code. For each lab it gives where the same idea is used, how closely the code follows the lab, and where it differs and why. The README's "Course concepts → code" table covers the lecture modules. This page covers the lab code.
 
 ## Summary
 
-Every algorithm taught in the labs is used in the game's AI, with two exceptions: the binary search tree and the two lab example problems (tic-tac-toe and map colouring), which the game does not need. Those are in `labs_demo/` instead. The algorithm modules use the labs' structure and names. The differences are deliberate and listed below.
+Every algorithm taught in the labs is used in the game's AI, except the binary search tree and the two lab example problems (tic-tac-toe and map colouring), which the game does not need. Those are in `labs_demo/` instead. The algorithm modules use the labs' structure and names. The differences are deliberate and listed below.
 
 ## Lab by lab
 
@@ -15,7 +15,7 @@ Every algorithm taught in the labs is used in the game's AI, with two exceptions
 | 3 Dictionaries, sets, conditionals, loops | everywhere; the lab's graph-as-dict appears in `labs_demo/lab3_bst_and_graph_search.py` | Same |
 | 4 Functions, `*args`/`**kwargs`, lambda, map, filter, reduce | `lambda` for sort keys and callbacks (`agent/csp.py`, `train/ga.py`, `train/pipeline.py`); `map` in `train/ga.py`; all of map/filter/reduce in `labs_demo/lab4_match_stats_functional.py` | Partly: see difference 4 |
 | 5 NumPy | `agent/belief.py`, `agent/adversarial.py`, `learn/bayesnet.py` | Same |
-| 6 Pandas and visualisation (matplotlib, seaborn, heatmaps) | `data/dataset.py`, `lab/app.py` | Same |
+| 6 Pandas and visualisation (matplotlib, seaborn, heatmaps) | `lab/app.py` (pandas, matplotlib, seaborn), `report/make_figures.py` (matplotlib); `data/table.py` and `data/dataset.py` do the CSV reading and grouping in plain Python | Same in the dashboard |
 | 1_Intelligent Agents (rule-based reflex agent, threshold classifier) | reflex bots in `train/bots.py`, `reflex_dodge` in `agent/driver.py`, the full agent in `agent/hybrid.py` | Same idea, more layers |
 | Lab 3 Uninformed search (BST, BFS, DFS on a dict graph) | `bfs`, `dfs`, `ids` in `agent/search.py`; BST in `labs_demo/` | Same loop structure |
 | Informed search (best-first, A*, grid practice with Manhattan distance) | `best_first_search`, `ucs`, `greedy`, `astar` in `agent/search.py` | Same loop structure |
@@ -61,4 +61,4 @@ The algorithm modules (`agent/search.py`, `agent/csp.py`, `agent/adversarial.py`
 * GA, hill-climbing and simulated-annealing runs, and Q-learning updates
 * 36 full AI matches in both game modes
 
-All outputs were identical, and the existing test suite still passes. One cost: A* and UCS now scan a list instead of using a heap. They take about 0.2 ms per plan instead of 0.1 ms, which is far below one frame.
+All outputs were identical, and the existing test suite still passes. One cost: A* and UCS now scan a list instead of using a heap. At about 0.1–0.2 ms per plan (Experiment 2) this is far below one frame.
