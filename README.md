@@ -321,6 +321,6 @@ AI-211 ARTIFICIAL INTELLIGENCE AND MACHINE LEARNING &nbsp;/&nbsp; FALL 2026 &nbs
 <br><br>
 <a href="report/report.pdf">REPORT</a> &nbsp;&middot;&nbsp; <a href="report/proposal.pdf">PROPOSAL</a> 
 <br><br>
-Generative AI (Claude, by Anthropic) assisted with parts of the code, the review and the report. Full disclosure in the report.
+Generative AI (Claude, by Anthropic) assisted with the code, the digital-logic maths and the report, and created the game interface. Full disclosure in the report.
 </sub>
 </div>
