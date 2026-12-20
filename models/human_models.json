@@ -1,0 +1,29 @@
+{
+  "cohort": "human",
+  "n_matches": 27,
+  "cv_accuracy": {
+    "decision_tree": 0.9581457160486588,
+    "majority": 0.9357494427515235,
+    "random_forest": 0.9479519572915092,
+    "softmax_regression": 0.9414443525526485
+  },
+  "styles": {
+    "labels": [
+      "balanced",
+      "aggressive",
+      "conservative"
+    ],
+    "silhouette": 0.3648182871614737,
+    "pca_evr": [
+      0.3817584953224169,
+      0.23700078837457692
+    ]
+  },
+  "reaction_ms": {
+    "p25": 200.0,
+    "median": 267.0,
+    "p75": 467.0,
+    "mean": 322.6051829268293,
+    "n": 656
+  }
+}

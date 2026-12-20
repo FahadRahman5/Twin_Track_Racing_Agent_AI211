@@ -1,0 +1,25 @@
+{
+  "default": {
+    "horizon": 10,
+    "tau": 0.35,
+    "w_risk": 10.0,
+    "w_move": 0.3,
+    "w_coin": 1.0,
+    "w_edge": 0.1,
+    "risk_scale": 1.0,
+    "aggression": 0.0,
+    "attack_effect": 0.12
+  },
+  "ga_best": {
+    "horizon": 10,
+    "tau": 0.5683,
+    "w_risk": 24.0159,
+    "w_move": 0.0,
+    "w_coin": 2.6032,
+    "w_edge": 0.127,
+    "risk_scale": 0.5571,
+    "aggression": 2.0,
+    "attack_effect": 0.0
+  },
+  "fitness": 0.9705376984126984
+}

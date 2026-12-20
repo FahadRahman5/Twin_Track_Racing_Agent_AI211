@@ -1,0 +1,23 @@
+{
+  "horizon": 10,
+  "tau": 0.5683,
+  "w_risk": 1.5486,
+  "w_move": 0.16,
+  "w_coin": 2.2832,
+  "w_edge": 0.127,
+  "risk_scale": 1.6804,
+  "aggression": 2.0,
+  "attack_effect": 0.0,
+  "use_belief": true,
+  "use_csp": true,
+  "planner": "astar",
+  "use_shield": true,
+  "codriver": "expectimax",
+  "fixed_speed": 2,
+  "search_depth": 1,
+  "use_opp_model": true,
+  "use_styles": true,
+  "use_kb": true,
+  "use_win_model": true,
+  "name": "v3"
+}
