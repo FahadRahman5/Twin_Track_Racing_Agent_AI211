@@ -77,12 +77,12 @@ def fit_styles(sv, ht, k, seed, out_proc):
     ks = range(1, min(8, len(Z)) + 1)
     elbow = []
     for kk in ks:
-        km_k = KMeans(n_clusters=kk, n_init=10, random_state=seed).fit(Z)
+        km_k = KMeans(n_clusters=kk, init="k-means++", n_init=10, random_state=seed).fit(Z)
         sil = silhouette_score(Z, km_k.labels_) if 2 <= kk < len(Z) else np.nan
         elbow.append(dict(k=kk, inertia=km_k.inertia_, silhouette=sil))
     write_csv(os.path.join(out_proc, "style_elbow.csv"), elbow)
 
-    km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(Z)
+    km = KMeans(n_clusters=k, init="k-means++", n_init=10, random_state=seed).fit(Z)
     labels = name_clusters(scaler.inverse_transform(km.cluster_centers_))
     pca = PCA(n_components=2).fit(Z)
     for r, c, (pc1, pc2) in zip(sv, km.labels_, pca.transform(Z)):
