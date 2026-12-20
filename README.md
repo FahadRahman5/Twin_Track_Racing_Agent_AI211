@@ -82,10 +82,10 @@ Each team has two roles, a driver and a co-driver. Play them both (Solo) or shar
 
 ## 03 / HOW IT THINKS
 
-Every second, the AI team goes through five steps. Open any step for the technical version.
+Each time it looks at the screen, the AI team goes through steps 01 to 04. Step 05 happens before any race, while it trains. Open any step for the technical version.
 
 **01 &nbsp; Guess what is in the dark.**
-The blocks are not truly random. They come from a simple number generator. The AI keeps a list of every generator setting that could have produced what it has seen so far, and crosses out the ones that do not fit. After about 20 rows, only one is left, and the dark is no longer a mystery.
+The blocks are not truly random. They come from a simple number generator. The AI keeps a list of every generator setting that could have produced what it has seen so far, and crosses out the ones that do not fit. After about 20 rows, only one or two are left, and the dark is no longer a mystery.
 
 <details>
 <summary>For AI / ML readers</summary>
